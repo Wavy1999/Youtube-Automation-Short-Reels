@@ -1,210 +1,407 @@
-# 🥬 Ice Cream IMS v4.0 — Structured Edition
+# YouTube Shorts Automation System
 
-A production-ready Inventory Management System rebuilt from a monolithic HTML file into a
-**React + TypeScript** application with **Angular-style architecture**, **Supabase** backend,
-and **Playwright POM** for end-to-end testing.
-
----
-
-## 🏗️ Architecture Overview
-
-```
-Angular-Inspired Layers            React Rendering
-────────────────────────────       ────────────────────
-  Core Module                      Components
-  ├── Services (singleton)    →    ├── UI (Button, Modal, …)
-  ├── Guards (AuthGuard)      →    ├── Layout (Sidebar, Navbar)
-  ├── Providers (AppStore)    →    └── Features (pages)
-  └── Supabase client
-                                   State Management
-  Shared Module               →    Zustand + React Query
-  ├── Types
-  ├── Hooks
-  └── Components
-
-  POM Layer (Testing)
-  └── BasePage → LoginPagePOM
-              → DashboardPagePOM
-              → InventoryPagePOM
-              → SalesPagePOM
-              → OrdersPagePOM
-              → SettingsPagePOM
-```
+A **100% FREE**, fully autonomous YouTube Shorts creation and upload system.
+Runs locally on Windows with VS Code. No paid APIs needed.
 
 ---
 
-## 📁 Project Structure
+& "C:\Users\christian.santos\ollama\ollama.exe" serve
+$ffmpegPath = (Get-ChildItem "$env:USERPROFILE\ffmpeg" -Directory | Select-Object -First 1).FullName + "\bin"
+
+$env:Path += ";$ffmpegPath"
+python main.py --mode test
+
+C:\Users\christian.santos\ollama\ollama.exe serve
+$env:Path += ";C:\ffmpeg\ffmpeg-8.0.1-essentials_build\bin"
+ffmpeg -version  
+python -c "import shutil; print(shutil.which('ffmpeg'))"
+python health_check.py
+
+Temp fix:
+$env:Path += ";C:\ffmpeg\ffmpeg-8.0.1-essentials_build\bin"
+
+ffmpeg -version
+
+python -c "import shutil; print(shutil.which('ffmpeg'))"
+
+C:\Users\christian.santos\ollama\ollama.exe serve
+
+## What This System Does
+
+Every few hours, automatically:
+
+1. **Finds viral trending topics** (Reddit, Hacker News, Google Trends)
+2. **Generates a viral video idea** using local AI (Ollama)
+3. **Writes a 30-second script** with hook, curiosity, twist, and loop ending
+4. **Optimizes the hook** for maximum scroll-stop power
+5. **Generates SEO metadata** (title, description, tags, hashtags)
+6. **Creates AI voiceover** (edge-tts, free Microsoft voices)
+7. **Downloads stock footage** from Pexels (free)
+8. **Builds a vertical 9:16 video** with FFmpeg (clips + voice + subtitles)
+9. **Extracts a thumbnail** frame
+10. **Uploads to YouTube** automatically
+11. **Tracks analytics** and generates AI optimization feedback
+
+---
+
+## Architecture
 
 ```
-lettuce-ims/
-├── e2e/
-│   └── lettuce-ims.spec.ts         # Playwright e2e tests (uses POM)
-├── supabase/
-│   └── schema.sql                  # Full DB schema with RLS policies
-├── src/
-│   ├── app/
-│   │   ├── core/                   # ── CORE MODULE (Angular equiv.) ──
-│   │   │   ├── supabase/
-│   │   │   │   └── client.ts       # Singleton Supabase client
-│   │   │   ├── services/           # Angular-style class services
-│   │   │   │   ├── AuthService.ts
-│   │   │   │   ├── InventoryService.ts
-│   │   │   │   ├── SalesService.ts
-│   │   │   │   ├── OrdersService.ts
-│   │   │   │   ├── SettingsService.ts
-│   │   │   │   └── index.ts        # Barrel export
-│   │   │   ├── guards/
-│   │   │   │   └── AuthGuard.tsx   # CanActivate equivalent
-│   │   │   └── providers/
-│   │   │       ├── AppStore.ts     # Zustand global store
-│   │   │       └── AppProvider.tsx # APP_INITIALIZER equivalent
-│   │   ├── shared/                 # ── SHARED MODULE ──
-│   │   │   ├── types/
-│   │   │   │   └── index.ts        # Single source of truth for types
-│   │   │   ├── hooks/
-│   │   │   │   └── index.ts        # useToast, usePagination, useSort…
-│   │   │   └── components/
-│   │   │       ├── ui/             # Reusable atoms
-│   │   │       │   ├── Button/
-│   │   │       │   ├── Modal/
-│   │   │       │   ├── Toast/
-│   │   │       │   ├── DataTable/
-│   │   │       │   └── StatusBadge/
-│   │   │       └── layout/         # Layout organisms
-│   │   │           ├── Sidebar/
-│   │   │           └── Navbar/
-│   │   └── features/               # ── FEATURE MODULES ──
-│   │       ├── auth/               # Login
-│   │       ├── dashboard/          # Analytics + charts
-│   │       ├── inventory/          # CRUD inventory
-│   │       ├── sales/              # Sales transactions
-│   │       ├── orders/             # Order management
-│   │       └── settings/           # App configuration
-│   ├── pom/                        # ── PAGE OBJECT MODELS ──
-│   │   ├── BasePage.pom.ts
-│   │   ├── LoginPage.pom.ts
-│   │   ├── InventoryPage.pom.ts
-│   │   ├── PageObjects.pom.ts      # Dashboard/Sales/Orders/Settings POMs
-│   │   └── index.ts
-│   ├── styles/
-│   │   ├── variables.css           # Design token CSS vars (light + dark)
-│   │   └── globals.css             # Resets + layout + shared styles
-│   ├── App.tsx                     # Root router + AppShell layout
-│   └── main.tsx
-├── .env.example
-├── package.json
-├── playwright.config.ts
-├── tsconfig.json
-└── vite.config.ts
+Scheduler (scheduler.py)
+        │
+        ▼
+Trend Discovery ──► Reddit, HackerNews, Google Trends
+        │
+        ▼
+AI Idea Generator ──► Ollama (local, free)
+        │
+        ▼
+Script Generator ──► Ollama
+        │
+        ▼
+Hook Optimizer ──► Ollama
+        │
+        ▼
+SEO Generator ──► Ollama
+        │
+        ▼
+Voice Generator ──► edge-tts (free)
+        │
+        ▼
+Stock Footage ──► Pexels API (free)
+        │
+        ▼
+Video Builder ──► FFmpeg (free)
+        │
+        ▼
+YouTube Upload ──► YouTube Data API (free)
+        │
+        ▼
+Analytics ──► Performance tracking + AI feedback
 ```
 
 ---
 
-## 🚀 Quick Start
+## Free Tools Used
 
-### 1. Clone & install
-```bash
-git clone <repo-url> lettuce-ims
-cd lettuce-ims
-npm install
+| Tool             | Purpose            | Cost                 |
+| ---------------- | ------------------ | -------------------- |
+| Ollama + LLaMA 3 | AI text generation | Free                 |
+| edge-tts         | Voice generation   | Free                 |
+| FFmpeg           | Video creation     | Free                 |
+| Pexels API       | Stock footage      | Free (200 req/hr)    |
+| YouTube Data API | Upload + analytics | Free (10K units/day) |
+| Python           | Automation         | Free                 |
+
+---
+
+## Setup Guide (Windows + VS Code)
+
+### Step 1: Install Python
+
+1. Download from https://python.org (version 3.10+)
+2. **Check "Add Python to PATH"** during installation
+3. Verify: open terminal, type `python --version`
+
+### Step 2: Install FFmpeg
+
+**Option A - Using Chocolatey (recommended):**
+
+```
+choco install ffmpeg
 ```
 
-### 2. Configure Supabase
-```bash
-cp .env.example .env
-# Edit .env with your Supabase URL and anon key
+**Option B - Manual:**
+
+1. Download from https://ffmpeg.org/download.html
+2. Extract to `C:\ffmpeg`
+3. Add `C:\ffmpeg\bin` to system PATH
+4. Verify: `ffmpeg -version`
+
+### Step 3: Install Ollama (Local AI)
+
+1. Download from https://ollama.com
+2. Install and run
+3. Open terminal:
+
+```
+ollama pull llama3
 ```
 
-### 3. Set up database
-1. Go to [app.supabase.com](https://app.supabase.com)
-2. Create a new project
-3. Open **SQL Editor → New Query**
-4. Paste and run the contents of `supabase/schema.sql`
+4. Start Ollama: `ollama serve`
 
-### 4. Create a user
-In Supabase: **Authentication → Users → Add user** (or use the Sign Up API).
+### Step 4: Open Project in VS Code
 
-### 5. Run dev server
-```bash
-npm run dev
-# → http://localhost:3000
+1. Open VS Code
+2. File → Open Folder → select `youtube_shorts_automation`
+3. Open terminal (Ctrl + `)
+
+### Step 5: Install Python Dependencies
+
+```
+pip install -r requirements.txt
+```
+
+### Step 6: Get Free Pexels API Key
+
+1. Go to https://www.pexels.com/api/
+2. Sign up (free)
+3. Copy your API key
+4. Edit `config/settings.py`:
+
+```python
+PEXELS_API_KEY = "your_key_here"
+```
+
+### Step 7: Set Up YouTube API (for uploading)
+
+1. Go to https://console.cloud.google.com
+2. Create a new project (e.g., "YouTube Automation")
+3. Go to **APIs & Services** → **Library**
+4. Search and enable **YouTube Data API v3**
+5. Go to **APIs & Services** → **Credentials**
+6. Click **Create Credentials** → **OAuth client ID**
+7. Application type: **Desktop app**
+8. Download the JSON file
+9. Rename it to `client_secret.json`
+10. Put it in the `config/` folder
+11. First upload will open a browser for Google login
+
+### Step 8: Run Setup Script
+
+```
+setup_windows.bat
 ```
 
 ---
 
-## 🧪 Testing
+## Usage
 
-### Run e2e tests
-```bash
-# Set test credentials in .env
-TEST_EMAIL=your@email.com
-TEST_PASSWORD=yourpassword
+### Quick Test (no upload)
 
-npm run test:e2e
-npm run test:e2e:ui   # Interactive UI mode
+```
+python main.py --mode test
 ```
 
-### Unit tests
-```bash
-npm test
+### Create 1 Video (dry run)
+
+```
+python main.py --mode single --dry-run
+```
+
+### Create and Upload 1 Video
+
+```
+python main.py --mode single
+```
+
+### Create Batch of Videos
+
+```
+python main.py --mode batch --count 4 --dry-run
+```
+
+### Start Automatic Scheduler
+
+```
+python scheduler.py
+```
+
+### Run with Custom Interval
+
+```
+python scheduler.py --interval 4
+```
+
+### View Dashboard
+
+```
+python dashboard.py
+```
+
+### Run Analytics
+
+```
+python main.py --mode analytics
+```
+
+### Multi-Channel Mode
+
+```
+python -m modules.multi_channel --init          # Create channels config
+python -m modules.multi_channel --list          # List all channels
+python scheduler.py --multi-channel --once      # Run all channels once
+python scheduler.py --multi-channel             # Auto-run all channels
+```
+
+### Auto-Run on Windows (Task Scheduler)
+
+```
+setup_task_scheduler.bat
+```
+
+This creates a Windows scheduled task that runs every 6 hours automatically, even after restart.
+
+### Pick a Specific Niche
+
+```
+python main.py --mode single --niche 0   # AI & Technology
+python main.py --mode single --niche 1   # Money & Business
+python main.py --mode single --niche 2   # Psychology Facts
+python main.py --mode single --niche 3   # Space & Science
+python main.py --mode single --niche 4   # History Facts
 ```
 
 ---
 
-## 🧩 Angular-Style Architecture Patterns Used
+## Project Structure
 
-| Angular Pattern         | Implementation Here                          |
-|-------------------------|----------------------------------------------|
-| `NgModule`              | Barrel `index.ts` in `core/`, `shared/`      |
-| `Injectable` Service    | TypeScript class + singleton export          |
-| `providedIn: 'root'`    | Module-level `const service = new Service()` |
-| `CanActivate` Guard     | `AuthGuard.tsx` HOC wrapping `<Route>`       |
-| `APP_INITIALIZER`       | `AppProvider.tsx` bootstrap `useEffect`      |
-| `BehaviorSubject` Store | Zustand store in `AppStore.ts`               |
-| `OnPush` Change Detect  | React Query + Zustand selective subscriptions|
-| DI Constructor          | Service constructors accept `SupabaseClient` |
+```
+youtube_shorts_automation/
+│
+├── main.py                        # Main pipeline runner
+├── scheduler.py                   # Automatic scheduler
+├── dashboard.py                   # Status dashboard
+├── requirements.txt               # Python dependencies
+├── setup_windows.bat              # Windows setup script
+├── setup_task_scheduler.bat       # Auto-run on Windows boot
+├── .env.example                   # API keys template
+├── .gitignore                     # Git ignore rules
+├── README.md                      # This file
+│
+├── config/
+│   ├── __init__.py
+│   ├── settings.py                # All configuration + .env loader
+│   └── client_secret.json         # YouTube OAuth (you add this)
+│
+├── modules/
+│   ├── __init__.py
+│   ├── trend_scraper.py           # Trend discovery (Reddit, HN, Google)
+│   ├── ai_engine.py               # AI generation (Ollama)
+│   ├── voice_generator.py         # Voice creation (edge-tts)
+│   ├── footage_fetcher.py         # Stock footage (Pexels + Pixabay)
+│   ├── pixabay_fetcher.py         # Pixabay backup footage source
+│   ├── music_manager.py           # Background music manager
+│   ├── video_builder.py           # Video creation (FFmpeg)
+│   ├── script_quality.py          # Script quality checker + fixer
+│   ├── youtube_upload.py          # YouTube upload + OAuth
+│   ├── analytics_engine.py        # Performance tracking + AI feedback
+│   └── multi_channel.py           # Multi-channel manager (5 channels)
+│
+├── utils/
+│   └── __init__.py                # Logger
+│
+├── assets/
+│   └── music/                     # Put .mp3 files here for background music
+├── output/                        # Generated videos
+└── logs/                          # Automation logs + analytics data
+```
 
 ---
 
-## 🔒 Security
+## Content Niches (Pre-configured)
 
-- **Row Level Security (RLS)** enabled on all Supabase tables
-- Each farm's data is isolated to its owner via `auth.uid()` policies
-- JWT session managed by Supabase Auth SDK
-- No raw SQL; all queries via type-safe Supabase client
-- Passwords managed entirely by Supabase Auth (bcrypt)
-
----
-
-## 📊 Supabase Schema
-
-| Table             | Key Columns                                         |
-|-------------------|-----------------------------------------------------|
-| `farms`           | id, name, owner_id (FK → auth.users)                |
-| `inventory_items` | farm_id, name, quantity, price, total_value (computed), status |
-| `sales`           | farm_id, transaction_id, quantity_sold, total_amount (computed) |
-| `orders`          | farm_id, customer_name, quantity, total_price (computed), status |
-| `app_settings`    | farm_id (unique), app_name, low_stock_threshold, custom_columns (JSONB) |
+1. **AI & Technology** - AI tools, future tech, ChatGPT
+2. **Money & Business** - Wealth, startups, investing
+3. **Psychology Facts** - Mind tricks, behavior, confidence
+4. **Space & Science** - NASA, universe, discoveries
+5. **History Facts** - Ancient civilizations, wars
 
 ---
 
-## 🎨 Theming
+## Scaling to Multiple Channels
 
-All colors are CSS custom properties in `src/styles/variables.css`.
-Dark mode is applied by toggling the `dark-mode` class on `<body>`,
-persisted to `localStorage` via Zustand.
+### Method 1: Built-in Multi-Channel Manager (Recommended)
+
+The system has built-in support for 5 channels:
+
+```
+python -m modules.multi_channel --init     # Creates config/channels.json
+python -m modules.multi_channel --list     # Shows all channels + status
+```
+
+**Setup each channel:**
+
+1. Create a separate YouTube channel for each niche
+2. Create separate OAuth credentials for each in Google Cloud Console
+3. Download each `client_secret.json` and rename them:
+   - `config/client_secret_ch1.json` (AI & Tech)
+   - `config/client_secret_ch2.json` (Money & Business)
+   - `config/client_secret_ch3.json` (Psychology)
+   - `config/client_secret_ch4.json` (Space & Science)
+   - `config/client_secret_ch5.json` (History)
+4. Edit `config/channels.json` → set `"enabled": true` for each channel
+5. Run: `python scheduler.py --multi-channel`
+
+This creates 5 channels × 4 shorts/day = **20 videos/day** automatically.
+
+### Method 2: Separate Instances
+
+1. Duplicate the project folder per channel
+2. Change `config/settings.py` in each copy
+3. Run separate scheduler instances
 
 ---
 
-## 📦 Key Dependencies
+## Background Music
 
-| Package              | Purpose                                      |
-|----------------------|----------------------------------------------|
-| `react` 18           | UI rendering                                 |
-| `@supabase/supabase-js` | Database, Auth, realtime                  |
-| `@tanstack/react-query` | Server state, caching, background refetch |
-| `zustand`            | Client/global state                          |
-| `react-router-dom` 6 | Client-side routing                          |
-| `chart.js` + `react-chartjs-2` | Dashboard analytics charts        |
-| `@playwright/test`   | E2E testing                                  |
-| `vite`               | Build tool                                   |
+The system automatically mixes background music with voiceover if music files are available.
+
+**How to add music:**
+
+1. Download free royalty-free music from https://pixabay.com/music/
+2. Put `.mp3` files in the `assets/music/` folder
+3. The system will randomly pick a track for each video
+4. Music volume is set to 8% (configurable in `config/settings.py` → `BACKGROUND_MUSIC_VOLUME`)
+
+If no music files are found, videos are created with voiceover only.
+
+---
+
+## Changing Voice
+
+Edit `config/settings.py` → `VOICE_NAME`:
+
+| Voice              | Code                      |
+| ------------------ | ------------------------- |
+| US Male (dramatic) | `en-US-ChristopherNeural` |
+| US Female          | `en-US-JennyNeural`       |
+| US Male (casual)   | `en-US-GuyNeural`         |
+| British Male       | `en-GB-RyanNeural`        |
+| Hindi Male         | `hi-IN-MadhurNeural`      |
+| Hindi Female       | `hi-IN-SwaraNeural`       |
+
+---
+
+## Troubleshooting
+
+**"Cannot connect to Ollama"**
+→ Make sure Ollama is running: `ollama serve`
+
+**"FFmpeg not found"**
+→ Install FFmpeg and add to PATH. Restart terminal.
+
+**"edge-tts error"**
+→ Run: `pip install edge-tts --upgrade`
+
+**"YouTube upload failed"**
+→ Check `client_secret.json` is in `config/` folder
+→ Delete `config/youtube_token.json` and re-authenticate
+
+**"No trends found"**
+→ Reddit may be rate-limiting. The system will use fallback keywords.
+
+**"Video build failed"**
+→ Ensure FFmpeg is properly installed
+→ Check that voice file was generated in `output/`
+
+---
+
+## Important Notes
+
+- **YouTube requires original content** for monetization
+- All content is AI-generated (original)
+- Stock footage from Pexels is royalty-free
+- First YouTube upload requires browser authentication
+- System respects API rate limits automatically
+- Automation helps with scale; success depends on niche + hooks + consistency
